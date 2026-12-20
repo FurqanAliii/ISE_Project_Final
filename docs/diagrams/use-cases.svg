@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1010" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#1F2933">
+<rect width="1000" height="1010" fill="white"/>
+<rect x="230" y="20" width="540" height="970" rx="8" fill="#F4F6F8" stroke="#5B6670"/>
+<text x="500" y="50" text-anchor="middle" font-weight="bold" font-size="18">University Student Portal</text>
+<line x1="134" y1="470" x2="350" y2="100" stroke="#1565C0" stroke-opacity="0.45"/>
+<line x1="134" y1="470" x2="350" y2="161" stroke="#1565C0" stroke-opacity="0.45"/>
+<line x1="134" y1="470" x2="350" y2="222" stroke="#1565C0" stroke-opacity="0.45"/>
+<line x1="134" y1="470" x2="350" y2="283" stroke="#1565C0" stroke-opacity="1"/>
+<line x1="134" y1="470" x2="350" y2="344" stroke="#1565C0" stroke-opacity="1"/>
+<line x1="134" y1="470" x2="350" y2="405" stroke="#1565C0" stroke-opacity="1"/>
+<line x1="134" y1="470" x2="350" y2="466" stroke="#1565C0" stroke-opacity="1"/>
+<line x1="134" y1="470" x2="350" y2="527" stroke="#1565C0" stroke-opacity="1"/>
+<line x1="866" y1="560" x2="650" y2="100" stroke="#2E7D32" stroke-opacity="0.45"/>
+<line x1="866" y1="560" x2="650" y2="161" stroke="#2E7D32" stroke-opacity="0.45"/>
+<line x1="866" y1="560" x2="650" y2="222" stroke="#2E7D32" stroke-opacity="0.45"/>
+<line x1="866" y1="560" x2="650" y2="588" stroke="#2E7D32" stroke-opacity="1"/>
+<line x1="866" y1="560" x2="650" y2="649" stroke="#2E7D32" stroke-opacity="1"/>
+<line x1="866" y1="560" x2="650" y2="710" stroke="#2E7D32" stroke-opacity="1"/>
+<line x1="866" y1="560" x2="650" y2="771" stroke="#2E7D32" stroke-opacity="1"/>
+<line x1="866" y1="870" x2="650" y2="100" stroke="#B34700" stroke-opacity="0.45"/>
+<line x1="866" y1="870" x2="650" y2="161" stroke="#B34700" stroke-opacity="0.45"/>
+<line x1="866" y1="870" x2="650" y2="222" stroke="#B34700" stroke-opacity="0.45"/>
+<line x1="866" y1="870" x2="650" y2="832" stroke="#B34700" stroke-opacity="1"/>
+<line x1="866" y1="870" x2="650" y2="893" stroke="#B34700" stroke-opacity="1"/>
+<line x1="866" y1="870" x2="650" y2="954" stroke="#B34700" stroke-opacity="1"/>
+<ellipse cx="500" cy="100" rx="150" ry="24" fill="#FFFFFF" stroke="#5B6670" stroke-width="1.5"/><text x="500" y="105" text-anchor="middle">Sign in</text>
+<ellipse cx="500" cy="161" rx="150" ry="24" fill="#FFFFFF" stroke="#5B6670" stroke-width="1.5"/><text x="500" y="166" text-anchor="middle">Change own password</text>
+<ellipse cx="500" cy="222" rx="150" ry="24" fill="#FFFFFF" stroke="#5B6670" stroke-width="1.5"/><text x="500" y="227" text-anchor="middle">See notifications</text>
+<ellipse cx="500" cy="283" rx="150" ry="24" fill="#E7F2FD" stroke="#1565C0" stroke-width="1.5"/><text x="500" y="288" text-anchor="middle">Manage users</text>
+<ellipse cx="500" cy="344" rx="150" ry="24" fill="#E7F2FD" stroke="#1565C0" stroke-width="1.5"/><text x="500" y="349" text-anchor="middle">Manage courses</text>
+<ellipse cx="500" cy="405" rx="150" ry="24" fill="#E7F2FD" stroke="#1565C0" stroke-width="1.5"/><text x="500" y="410" text-anchor="middle">Enrol students</text>
+<ellipse cx="500" cy="466" rx="150" ry="24" fill="#E7F2FD" stroke="#1565C0" stroke-width="1.5"/><text x="500" y="471" text-anchor="middle">Change system settings</text>
+<ellipse cx="500" cy="527" rx="150" ry="24" fill="#E7F2FD" stroke="#1565C0" stroke-width="1.5"/><text x="500" y="532" text-anchor="middle">Back up and restore data</text>
+<ellipse cx="500" cy="588" rx="150" ry="24" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.5"/><text x="500" y="593" text-anchor="middle">Mark attendance</text>
+<ellipse cx="500" cy="649" rx="150" ry="24" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.5"/><text x="500" y="654" text-anchor="middle">Manage assessments</text>
+<ellipse cx="500" cy="710" rx="150" ry="24" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.5"/><text x="500" y="715" text-anchor="middle">Enter or import marks</text>
+<ellipse cx="500" cy="771" rx="150" ry="24" fill="#E9F5EA" stroke="#2E7D32" stroke-width="1.5"/><text x="500" y="776" text-anchor="middle">View course reports</text>
+<ellipse cx="500" cy="832" rx="150" ry="24" fill="#FFF2DF" stroke="#B34700" stroke-width="1.5"/><text x="500" y="837" text-anchor="middle">View attendance</text>
+<ellipse cx="500" cy="893" rx="150" ry="24" fill="#FFF2DF" stroke="#B34700" stroke-width="1.5"/><text x="500" y="898" text-anchor="middle">View results and CGPA</text>
+<ellipse cx="500" cy="954" rx="150" ry="24" fill="#FFF2DF" stroke="#B34700" stroke-width="1.5"/><text x="500" y="959" text-anchor="middle">Print transcript</text>
+<g stroke="#1565C0" stroke-width="2.5" fill="white"><circle cx="100" cy="432" r="14"/><path d="M100 446V484M76 462H124M100 484L82 512M100 484L118 512" fill="none"/></g><text x="100" y="536" text-anchor="middle" font-weight="bold">Administrator</text>
+<g stroke="#2E7D32" stroke-width="2.5" fill="white"><circle cx="900" cy="522" r="14"/><path d="M900 536V574M876 552H924M900 574L882 602M900 574L918 602" fill="none"/></g><text x="900" y="626" text-anchor="middle" font-weight="bold">Teacher</text>
+<g stroke="#B34700" stroke-width="2.5" fill="white"><circle cx="900" cy="832" r="14"/><path d="M900 846V884M876 862H924M900 884L882 912M900 884L918 912" fill="none"/></g><text x="900" y="936" text-anchor="middle" font-weight="bold">Student</text>
+</svg>

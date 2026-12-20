@@ -1,0 +1,65 @@
+erDiagram
+    USER ||--o{ COURSE : "teaches"
+    USER ||--o{ ENROLLMENT : "joins as student"
+    COURSE ||--o{ ENROLLMENT : "has"
+    COURSE ||--o{ ASSESSMENT : "has"
+    ASSESSMENT ||--o{ RESULT : "is marked in"
+    USER ||--o{ RESULT : "receives"
+    COURSE ||--o{ ATTENDANCE : "records"
+    USER ||--o{ ATTENDANCE : "has"
+
+    USER {
+        string id PK
+        string role "admin, teacher, student"
+        string firstName
+        string lastName
+        string email UK
+        boolean active
+        string passwordSalt
+        string passwordHash
+        string employeeId "teacher"
+        string department "teacher"
+        string studentId "student"
+        int enrollmentYear "student"
+        string program "student"
+    }
+    COURSE {
+        string id PK
+        string teacherId FK "blank if none"
+        string code
+        string name
+        string description
+        int credits "1 to 6"
+        string semester
+        string academicYear
+    }
+    ENROLLMENT {
+        string id PK
+        string studentId FK
+        string courseId FK
+        string status "active, dropped"
+        datetime enrolledAt
+    }
+    ASSESSMENT {
+        string id PK
+        string courseId FK
+        string name
+        string type
+        int maxMarks
+        int weightage "percent of course"
+        date date
+    }
+    RESULT {
+        string id PK
+        string assessmentId FK
+        string studentId FK
+        number marksObtained
+        datetime uploadedAt
+    }
+    ATTENDANCE {
+        string id PK
+        string courseId FK
+        string studentId FK
+        date date
+        string status "present, late, absent"
+    }

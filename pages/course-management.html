@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231565C0' stroke-width='2'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="app-page">
+    <noscript>This portal needs JavaScript. Please turn it on and reload the page.</noscript>
+
+    <!-- The sidebar and top bar are added by js/layout.js -->
+    <div class="dashboard-container">
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Course Management</h1>
+                    <p class="subtitle">Manage courses and choose which students are enrolled</p>
+                </div>
+                <div class="header-actions"><button type="button" id="add-course" class="btn btn-primary"><span data-icon="plus"></span>Add course</button></div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="stats-grid" id="stats"></div>
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Courses</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="filters"><div class="form-group">
+                        <label for="semester-filter">Semester</label>
+                        <select id="semester-filter" class="form-select"><option value="">All semesters</option><option value="Fall">Fall</option><option value="Spring">Spring</option><option value="Summer">Summer</option></select>
+                    </div><div class="form-group">
+                        <label for="search-course">Search</label>
+                        <input type="search" id="search-course" class="form-input" placeholder="Code or name">
+                    </div></div>
+                        <table class="data-table">
+                            <thead><tr><th>Code</th><th>Name</th><th>Teacher</th><th>Credits</th><th>Semester</th><th>Students</th><th>Actions</th></tr></thead>
+                            <tbody id="courses-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="course-dialog" class="modal" aria-labelledby="course-dialog-title">
+        <div class="modal-header">
+            <h2 id="course-dialog-title"></h2>
+            <button type="button" class="btn-close" data-close aria-label="Close"><span data-icon="x"></span></button>
+        </div>
+        <div class="modal-body">
+            <form id="course-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="course-code">Course code</label>
+                        <input type="text" id="course-code" name="code" class="form-input" placeholder="CS101" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course-credits">Credits</label>
+                        <input type="number" id="course-credits" name="credits" class="form-input" min="1" max="6" required>
+                    </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="course-name">Course name</label>
+                        <input type="text" id="course-name" name="name" class="form-input" placeholder="Introduction to Programming" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course-description">Description</label>
+                        <textarea id="course-description" name="description" class="form-input" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="course-teacher">Teacher</label>
+                        <select id="course-teacher" name="teacherId" class="form-select" required></select>
+                    </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="course-semester">Semester</label>
+                        <select id="course-semester" name="semester" class="form-select" required><option value="Fall">Fall</option><option value="Spring">Spring</option><option value="Summer">Summer</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="course-year">Academic year</label>
+                        <input type="text" id="course-year" name="academicYear" class="form-input" placeholder="2024-2025" required>
+                    </div>
+                    </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save course</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="enrol-dialog" class="modal" aria-labelledby="enrol-dialog-title">
+        <div class="modal-header">
+            <h2 id="enrol-dialog-title"></h2>
+            <button type="button" class="btn-close" data-close aria-label="Close"><span data-icon="x"></span></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                        <label for="search-student">Search students</label>
+                        <input type="search" id="search-student" class="form-input" placeholder="Name, ID or program">
+                    </div>
+            <div id="student-choices" class="choice-list"></div>
+            <p class="form-text">Unticking a student drops them from the course. Their marks and attendance come back if you enrol them again.</p>
+            <div class="form-actions">
+                <span class="muted" id="chosen-count"></span>
+                <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+                <button type="button" id="save-enrolment" class="btn btn-primary">Save enrolment</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="../data/mock-data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/icons.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/validator.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/users.js"></script>
+    <script src="../js/courses.js"></script>
+    <script src="../js/attendance.js"></script>
+    <script src="../js/gradeCalculator.js"></script>
+    <script src="../js/assessments.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/pages/course-management.js"></script>
+</body>
+</html>

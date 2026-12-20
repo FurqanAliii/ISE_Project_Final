@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Marks</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231565C0' stroke-width='2'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="app-page">
+    <noscript>This portal needs JavaScript. Please turn it on and reload the page.</noscript>
+
+    <!-- The sidebar and top bar are added by js/layout.js -->
+    <div class="dashboard-container">
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Upload Marks</h1>
+                    <p class="subtitle">Enter marks for an assessment, or import them from a CSV file</p>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Assessment</h2>
+                        <button type="button" id="add-assessment" class="btn btn-secondary btn-sm" disabled><span data-icon="plus"></span>New assessment</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                    <div class="form-group">
+                        <label for="course-select">Course</label>
+                        <select id="course-select" class="form-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assessment-select">Assessment</label>
+                        <select id="assessment-select" class="form-select" disabled></select>
+                    </div>
+                    </div>
+                        <p class="form-text" id="weight-note"></p>
+                    </div>
+                </section>
+                <section class="card" id="marks-card" hidden>
+                    <div class="card-header">
+                        <div>
+                            <h2><span id="marks-title"></span> <span class="muted" id="graded-count" aria-live="polite"></span></h2>
+                            <p class="subtitle" id="assessment-info"></p>
+                        </div>
+                        <div class="button-row">
+                            <button type="button" id="edit-assessment" class="btn btn-secondary btn-sm"><span data-icon="edit"></span>Edit</button>
+                            <button type="button" id="delete-assessment" class="btn btn-secondary btn-sm"><span data-icon="trash"></span>Delete</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="form-text">Leave a mark blank if it is not graded yet. Blank never counts as zero.</p>
+                        <table class="data-table">
+                            <thead><tr><th>Student ID</th><th>Name</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead>
+                            <tbody id="marks-table"></tbody>
+                        </table>
+                        <div class="form-actions">
+                            <button type="button" id="template-csv" class="btn btn-secondary"><span data-icon="download"></span>Download CSV</button>
+                            <button type="button" id="import-csv" class="btn btn-secondary"><span data-icon="upload"></span>Import CSV</button>
+                            <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+                            <button type="button" id="save-marks" class="btn btn-primary">Save marks</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog id="assessment-dialog" class="modal" aria-labelledby="assessment-dialog-title">
+        <div class="modal-header">
+            <h2 id="assessment-dialog-title"></h2>
+            <button type="button" class="btn-close" data-close aria-label="Close"><span data-icon="x"></span></button>
+        </div>
+        <div class="modal-body">
+            <form id="assessment-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="assessment-name">Name</label>
+                        <input type="text" id="assessment-name" name="name" class="form-input" placeholder="Midterm Exam" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="assessment-type">Type</label>
+                        <select id="assessment-type" name="type" class="form-select"><option value="quiz">Quiz</option><option value="assignment">Assignment</option><option value="midterm">Midterm</option><option value="final">Final exam</option></select>
+                    </div>
+                    </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="max-marks">Maximum marks</label>
+                        <input type="number" id="max-marks" name="maxMarks" class="form-input" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="weightage">Weightage (%)</label>
+                        <input type="number" id="weightage" name="weightage" class="form-input" min="1" max="100" required>
+                        <small class="form-text" id="weightage-hint"></small>
+                    </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="assessment-date">Date</label>
+                        <input type="date" id="assessment-date" name="date" class="form-input" required>
+                    </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save assessment</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <script src="../data/mock-data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/icons.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/validator.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/users.js"></script>
+    <script src="../js/courses.js"></script>
+    <script src="../js/attendance.js"></script>
+    <script src="../js/gradeCalculator.js"></script>
+    <script src="../js/assessments.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/pages/upload-marks.js"></script>
+</body>
+</html>

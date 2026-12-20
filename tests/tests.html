@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Tests</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        main { max-width: 860px; margin: 0 auto; padding: 32px 16px; }
+        .card { margin-top: 16px; }
+        li span:last-child { overflow-wrap: anywhere; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Portal Tests</h1>
+        <p class="subtitle" id="summary" role="status">Running...</p>
+        <div id="results"></div>
+    </main>
+
+    <script>
+        // The tests get their own storage, so they never touch the portal's saved data.
+        const testStore = new Map();
+        Object.defineProperty(window, 'localStorage', {
+            value: {
+                getItem: key => (testStore.has(key) ? testStore.get(key) : null),
+                setItem: (key, value) => testStore.set(key, String(value)),
+                removeItem: key => testStore.delete(key)
+            }
+        });
+    </script>
+    <script src="../data/mock-data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/validator.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/users.js"></script>
+    <script src="../js/courses.js"></script>
+    <script src="../js/attendance.js"></script>
+    <script src="../js/gradeCalculator.js"></script>
+    <script src="../js/assessments.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="tests.js"></script>
+    <script>
+        runTests().then(results => {
+            const failed = results.filter(r => r.error).length;
+            document.getElementById('summary').textContent = `${results.length - failed} of ${results.length} tests passed`;
+            const groups = [...new Set(results.map(r => r.requirement))];
+            document.getElementById('results').innerHTML = html`${groups.map(name => html`
+                <section class="card">
+                    <div class="card-header"><h2>${name}</h2></div>
+                    <div class="card-body"><ul class="plain-list">${results.filter(r => r.requirement === name).map(r => html`
+                        <li><span class="badge badge-${r.error ? 'danger' : 'success'}">${r.error ? 'Fail' : 'Pass'}</span>
+                            <span>${r.name}${r.error && html`<small>${r.error}</small>`}</span></li>`)}</ul></div>
+                </section>`)}`;
+        });
+    </script>
+</body>
+</html>

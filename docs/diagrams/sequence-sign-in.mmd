@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor User
+    participant Page as index.html
+    participant Auth as auth.js
+    participant Store as storage.js
+    User->>Page: Choose role, enter email and password
+    Page->>Auth: login(email, password, role)
+    Auth->>Store: loadMockData()
+    Store-->>Auth: users
+    Auth->>Auth: Hash the password with the user's salt
+    alt Wrong email, password or role, or account switched off
+        Auth-->>Page: Error message
+        Page-->>User: Show the message
+    else Correct
+        Auth->>Store: Save the session (user ID only)
+        Auth-->>Page: user
+        Page-->>User: Open the dashboard for that role
+    end
+    Note over User,Store: Every other page calls checkAuth(), which reads the role from the saved data

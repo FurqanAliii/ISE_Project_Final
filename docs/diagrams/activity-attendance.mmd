@@ -1,0 +1,17 @@
+flowchart TD
+    A([Start]) --> B[Choose course and date]
+    B --> C{Already recorded?}
+    C -- Yes --> D[Show the saved statuses]
+    C -- No --> E[Show every student unmarked]
+    D --> F[Mark present, late or absent]
+    E --> F
+    F --> G{Change course or date<br>before saving?}
+    G -- Yes --> H{Leave without saving?}
+    H -- No --> F
+    H -- Yes --> B
+    G -- No --> I[Save attendance]
+    I --> J{Everyone marked?}
+    J -- No --> K[Save those marked<br>and warn about the rest]
+    J -- Yes --> L[Save all]
+    K --> M([End])
+    L --> M

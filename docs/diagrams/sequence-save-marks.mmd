@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor Teacher
+    participant Page as upload-marks.js
+    participant Logic as assessments.js
+    participant Check as validator.js
+    participant Store as storage.js
+    Teacher->>Page: Type marks or import a CSV
+    Page->>Check: checkMarks(value, maxMarks)
+    Check-->>Page: Message, if any
+    Page-->>Teacher: Show percentage and grade while typing
+    Teacher->>Page: Save marks
+    Page->>Logic: saveMarks(assessmentId, marks)
+    Logic->>Store: loadMockData()
+    Logic->>Logic: Does this teacher teach the course?
+    Logic->>Check: checkMarks for every student
+    alt Any mark is not valid
+        Logic-->>Page: ValidationError, nothing is saved
+    else All valid
+        Logic->>Logic: Skip blank marks, they mean "not graded"
+        Logic->>Store: saveMockData(data)
+        Logic-->>Page: Number saved and removed
+        Page-->>Teacher: Confirm, and update the bell
+    end

@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph UI["Interface"]
+        direction LR
+        P["pages/*.html<br>structure"] --- PJ["js/pages/*.js<br>one script per page"] --- L["layout.js, ui.js, icons.js<br>menu, dialogs, forms, tables"]
+    end
+    subgraph LOGIC["Rules"]
+        direction LR
+        U["users.js"] --- C["courses.js"] --- AT["attendance.js"] --- AS["assessments.js"] --- G["gradeCalculator.js"] --- N["notifications.js"]
+    end
+    subgraph CHECKS["Checks"]
+        direction LR
+        AU["auth.js<br>sign-in and access"] --- V["validator.js<br>input rules"]
+    end
+    subgraph DATA["Data"]
+        direction LR
+        S["storage.js<br>load and save"] --- LS[("Browser<br>localStorage")]
+    end
+    T["tests/tests.js"] -.-> LOGIC
+    UI --> LOGIC
+    UI --> CHECKS
+    LOGIC --> CHECKS
+    CHECKS --> DATA
+    LOGIC --> DATA

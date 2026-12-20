@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcript</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231565C0' stroke-width='2'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="app-page">
+    <noscript>This portal needs JavaScript. Please turn it on and reload the page.</noscript>
+
+    <!-- The sidebar and top bar are added by js/layout.js -->
+    <div class="dashboard-container">
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Transcript</h1>
+                    <p class="subtitle">All your courses on one page</p>
+                </div>
+                <div class="header-actions"><button type="button" id="download-transcript" class="btn btn-secondary"><span data-icon="download"></span>Download text</button><button type="button" id="print-transcript" class="btn btn-primary"><span data-icon="print"></span>Print or save as PDF</button></div>
+            </div>
+
+            <div class="dashboard-content">
+                <article class="card transcript">
+                    <header class="transcript-header">
+                        <span data-icon="cap"></span>
+                        <div><h2 id="transcript-site"></h2><p class="subtitle">Unofficial transcript</p></div>
+                    </header>
+                    <div class="info-grid" id="transcript-details"></div>
+                    <div class="card-body">
+                        <table class="data-table">
+                            <thead><tr><th>Code</th><th>Course</th><th>Semester</th><th>Credits</th><th>Average</th><th>Grade</th><th>Points</th></tr></thead>
+                            <tbody id="transcript-rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="info-grid transcript-totals" id="transcript-totals"></div>
+                    <p class="form-text transcript-note" id="transcript-date"></p>
+                </article>
+            </div>
+        </main>
+    </div>
+
+    <script src="../data/mock-data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/icons.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/validator.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/users.js"></script>
+    <script src="../js/courses.js"></script>
+    <script src="../js/attendance.js"></script>
+    <script src="../js/gradeCalculator.js"></script>
+    <script src="../js/assessments.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/pages/transcript.js"></script>
+</body>
+</html>

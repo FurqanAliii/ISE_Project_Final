@@ -4,135 +4,88 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>University Student Portal</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231565C0' stroke-width='2'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/forms.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-    <div id="app">
-        <!-- Landing Page -->
-        <div id="landing-page" class="landing-container">
-            <div class="landing-content">
-                <div class="header-section">
-                    <div class="icon-wrapper">
-                        <svg class="icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                        </svg>
-                    </div>
-                    <h1 class="main-title">University Student Portal</h1>
-                    <p class="subtitle">Select your role to continue</p>
-                </div>
+    <noscript>This portal needs JavaScript. Please turn it on and reload the page.</noscript>
 
-                <div class="role-grid">
-                    <!-- Admin Card -->
-                    <div class="role-card admin-card" onclick="selectRole('admin')">
-                        <div class="card-content">
-                            <div class="role-icon admin-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                    ircle cx="9" cy="7" r="4"></circle>
-                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                </svg>
-                            </div>
-                            <h3 class="role-title">Administrator</h3>
-                            <p class="role-description">Manage users, courses, and system settings</p>
-                            <button class="btn btn-admin" onclick="event.stopPropagation(); selectRole('admin')">Admin Login</button>
-                        </div>
-                    </div>
-
-                    <!-- Teacher Card -->
-                    <div class="role-card teacher-card" onclick="selectRole('teacher')">
-                        <div class="card-content">
-                            <div class="role-icon teacher-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="role-title">Teacher</h3>
-                            <p class="role-description">Mark attendance, upload marks, and view reports</p>
-                            <button class="btn btn-teacher" onclick="event.stopPropagation(); selectRole('teacher')">Teacher Login</button>
-                        </div>
-                    </div>
-
-                    <!-- Student Card -->
-                    <div class="role-card student-card" onclick="selectRole('student')">
-                        <div class="card-content">
-                            <div class="role-icon student-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                                </svg>
-                            </div>
-                            <h3 class="role-title">Student</h3>
-                            <p class="role-description">View attendance, results, and download transcripts</p>
-                            <button class="btn btn-student" onclick="event.stopPropagation(); selectRole('student')">Student Login</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="demo-credentials">
-                    <p>
-                        <strong>Demo Credentials:</strong><br>
-                        Admin: admin@university.edu / admin123<br>
-                        Teacher: sarah.johnson@university.edu / teacher123<br>
-                        Student: david.wilson@student.edu / student123
-                    </p>
-                </div>
+    <!-- Step 1: choose a role -->
+    <main id="landing-page" class="landing-container">
+        <div class="landing-content">
+            <div class="header-section">
+                <span class="icon-large" data-icon="cap"></span>
+                <h1 class="main-title" id="site-name">University Student Portal</h1>
+                <p class="subtitle">Attendance, marks and results in one place. Who are you?</p>
             </div>
-        </div>
-
-        <!-- Login Form -->
-        <div id="login-form" class="login-container" style="display: none;">
-            <div class="login-content">
-                <button class="btn-back" onclick="backToRoleSelection()">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path d="M19 12H5M12 19l-7-7 7-7"></path>
-                    </svg>
-                    Back to Role Selection
+            <div class="role-grid">
+                <button type="button" class="role-card" data-role="admin">
+                    <span class="role-icon admin-bg" data-icon="users"></span>
+                    <span class="role-title">Administrator</span>
+                    <span class="role-description">Manage users, courses, enrolment and system settings</span>
+                    <span class="role-cta">Sign in</span>
                 </button>
+                <button type="button" class="role-card" data-role="teacher">
+                    <span class="role-icon teacher-bg" data-icon="book"></span>
+                    <span class="role-title">Teacher</span>
+                    <span class="role-description">Mark attendance, enter marks and follow each course</span>
+                    <span class="role-cta">Sign in</span>
+                </button>
+                <button type="button" class="role-card" data-role="student">
+                    <span class="role-icon student-bg" data-icon="cap"></span>
+                    <span class="role-title">Student</span>
+                    <span class="role-description">See your attendance, results and transcript</span>
+                    <span class="role-cta">Sign in</span>
+                </button>
+            </div>
+            <p class="landing-note" id="landing-note">This is a demo. Each sign-in page offers a sample account.</p>
+        </div>
+    </main>
 
-                <div class="login-card">
-                    <div class="login-header">
-                        <div id="login-icon" class="role-icon"></div>
-                        <h2 id="login-title">Login</h2>
-                        <p id="login-subtitle" class="subtitle">Enter your credentials to continue</p>
+    <!-- Step 2: sign in -->
+    <main id="login-page" class="login-container" hidden>
+        <div class="login-content">
+            <button type="button" class="btn-back" id="back-button"><span data-icon="back"></span>Choose another role</button>
+            <div class="login-card">
+                <div class="login-header">
+                    <div id="login-icon" class="role-icon"></div>
+                    <h1 id="login-title">Login</h1>
+                </div>
+                <div id="login-error" class="alert alert-error" role="alert" hidden></div>
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" class="form-input" autocomplete="username">
                     </div>
-
-                    <div id="login-error" class="alert alert-error" style="display: none;"></div>
-
-                    <form id="login-form-element" onsubmit="handleLogin(event)">
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" class="form-input" autocomplete="current-password">
+                            <button type="button" id="show-password" class="link-button" aria-pressed="false">Show</button>
                         </div>
-
-                        <div class="form-group">
-                            <label for="password">Password</label>
-                            <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required>
-                        </div>
-
-                        <button type="submit" id="login-submit-btn" class="btn btn-primary w-full">Sign In</button>
-                    </form>
-
-                    <div class="demo-account">
-                        <p id="demo-text"></p>
                     </div>
+                    <button type="submit" id="login-submit" class="btn btn-primary w-full">Sign In</button>
+                </form>
+                <div class="demo-account" id="demo-account">
+                    <p>Sample account<br><span id="demo-text"></span></p>
+                    <button type="button" id="demo-button" class="btn btn-secondary btn-sm">Fill in for me</button>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- Load scripts in correct order -->
     <script src="data/mock-data.js"></script>
-    <script src="js/storage.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/validator.js"></script>
-    <script src="js/ui.js"></script>
     <script src="js/utils.js"></script>
+    <script src="js/icons.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/validator.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/courses.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

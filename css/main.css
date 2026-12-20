@@ -3,43 +3,74 @@
    ========================================== */
 
 :root {
-    /* Colors */
+    /* Role colours. The "-dark" versions are used behind or as text,
+       because the bright ones are too pale to read. */
     --admin-color: #2196F3;
+    --admin-dark: #1565C0;
+    --admin-soft: #E7F2FD;
     --teacher-color: #4CAF50;
+    --teacher-dark: #2E7D32;
+    --teacher-soft: #E9F5EA;
     --student-color: #FF9800;
-    --danger-color: #F44336;
+    --student-dark: #B34700;
+    --student-soft: #FFF2DF;
+
+    /* Meaning */
     --success-color: #4CAF50;
+    --success-dark: #2E7D32;
+    --success-soft: #E9F5EA;
     --warning-color: #FF9800;
+    --warning-dark: #A34100;
+    --warning-soft: #FFF2DF;
+    --danger-color: #F44336;
+    --danger-dark: #C62828;
+    --danger-soft: #FDECEA;
     --info-color: #2196F3;
-    
+
+    /* The current portal's colour. Set by role below. */
+    --accent: var(--admin-color);
+    --accent-dark: var(--admin-dark);
+    --accent-soft: var(--admin-soft);
+
     /* Neutrals */
-    --text-primary: #212121;
-    --text-secondary: #757575;
-    --text-muted: #9E9E9E;
-    --border-color: #E0E0E0;
-    --bg-light: #F5F5F5;
+    --text-primary: #1F2933;
+    --text-secondary: #5B6670;
+    --border-color: #DDE2E6;
+    --control-border: #8A949D;
+    --bg-light: #F4F6F8;
     --bg-white: #FFFFFF;
-    
+
     /* Spacing */
     --spacing-xs: 4px;
     --spacing-sm: 8px;
     --spacing-md: 16px;
     --spacing-lg: 24px;
     --spacing-xl: 32px;
-    
+
     /* Border Radius */
-    --radius-sm: 4px;
+    --radius-sm: 6px;
     --radius-md: 8px;
     --radius-lg: 12px;
-    
+
     /* Shadows */
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
-    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
-    
-    /* Transitions */
+    --shadow-sm: 0 1px 3px rgba(31, 41, 51, 0.12);
+    --shadow-md: 0 6px 16px rgba(31, 41, 51, 0.12);
+    --shadow-lg: 0 16px 40px rgba(31, 41, 51, 0.22);
+
     --transition-fast: 150ms ease-in-out;
     --transition-normal: 250ms ease-in-out;
+}
+
+body[data-role="teacher"] {
+    --accent: var(--teacher-color);
+    --accent-dark: var(--teacher-dark);
+    --accent-soft: var(--teacher-soft);
+}
+
+body[data-role="student"] {
+    --accent: var(--student-color);
+    --accent-dark: var(--student-dark);
+    --accent-soft: var(--student-soft);
 }
 
 /* Reset & Base Styles */
@@ -49,103 +80,133 @@
     box-sizing: border-box;
 }
 
+/* The portal has one light design. Without this, a browser or viewer in dark
+   mode draws its own controls (number boxes, ticks, date icons) dark. */
+:root {
+    color-scheme: light !important;
+    color-scheme: only light !important;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.55;
     color: var(--text-primary);
     background-color: var(--bg-light);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Nothing is shown until the user's access has been checked */
+.app-page:not(.ready) .dashboard-container {
+    visibility: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-dark);
+    outline-offset: 2px;
 }
 
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
-    font-weight: 600;
-    line-height: 1.2;
-    margin-bottom: var(--spacing-md);
-    color: var(--text-primary);
-}
-
-h1 {
-    font-size: 2rem;
-}
-
-h2 {
-    font-size: 1.5rem;
-}
-
+h1,
+h2,
 h3 {
-    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
 }
 
-h4 {
-    font-size: 1.125rem;
-}
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.125rem; }
+h3 { font-size: 1rem; }
 
 p {
     margin-bottom: var(--spacing-md);
 }
 
+small {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+a {
+    color: var(--accent-dark);
+}
+
 .subtitle {
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     margin: 0;
 }
 
-.main-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: var(--spacing-md);
+.muted {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 400;
 }
 
-/* Links */
-a {
-    color: var(--admin-color);
-    text-decoration: none;
-    transition: color var(--transition-fast);
-}
-
-a:hover {
-    color: #1976D2;
-}
-
-/* SVG Icons */
+/* Icons */
 svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     fill: none;
     stroke: currentColor;
+    flex-shrink: 0;
+    display: block;
+}
+
+[data-icon] {
+    display: inline-flex;
 }
 
 /* Utility Classes */
-.text-center {
-    text-align: center;
+.w-full { width: 100%; }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
-.text-success {
-    color: var(--success-color);
+/* Shown only when reached with the Tab key */
+.skip-link {
+    position: fixed;
+    top: -60px;
+    left: 12px;
+    z-index: 50;
+    padding: 12px 16px;
+    border-radius: 0 0 8px 8px;
+    background: var(--text-primary);
+    color: white;
 }
 
-.text-danger {
-    color: var(--danger-color);
+.skip-link:focus {
+    top: 0;
 }
 
-.text-warning {
-    color: var(--warning-color);
-}
+/* ---------- Landing and login ---------- */
 
-.w-full {
-    width: 100%;
-}
-
-.hidden {
-    display: none !important;
-}
-
-/* Layout Containers */
 .landing-container,
 .login-container {
     min-height: 100vh;
@@ -153,84 +214,75 @@ svg {
     align-items: center;
     justify-content: center;
     padding: var(--spacing-lg);
-    background: linear-gradient(135deg, rgba(33, 150, 243, 0.1) 0%, rgba(76, 175, 80, 0.1) 100%);
+    background: linear-gradient(135deg, #E3F1FD 0%, #EAF6EB 100%);
 }
 
-.landing-content,
-.login-content {
-    max-width: 1200px;
+.landing-content {
+    max-width: 1080px;
     width: 100%;
 }
 
 .login-content {
-    max-width: 450px;
+    max-width: 440px;
+    width: 100%;
 }
 
-/* Header Section */
 .header-section {
     text-align: center;
     margin-bottom: var(--spacing-xl);
 }
 
-.icon-wrapper {
-    display: flex;
-    justify-content: center;
-    margin-bottom: var(--spacing-lg);
+.icon-large {
+    color: var(--admin-dark);
+    margin-bottom: var(--spacing-md);
 }
 
-.icon-large {
+.icon-large svg {
     width: 64px;
     height: 64px;
-    color: var(--admin-color);
+    stroke-width: 1.75;
 }
 
-/* Role Selection Grid */
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--spacing-sm);
+    text-wrap: balance;
+}
+
+.header-section .subtitle {
+    font-size: 1.0625rem;
+}
+
 .role-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: var(--spacing-lg);
-    margin-bottom: var(--spacing-xl);
 }
 
-/* Demo Credentials */
-.demo-credentials {
+.landing-note {
     text-align: center;
     color: var(--text-secondary);
-    font-size: 0.875rem;
-    padding: var(--spacing-lg);
-    background: var(--bg-white);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    font-size: 0.9375rem;
+    margin: var(--spacing-xl) 0 0;
 }
 
-.demo-credentials strong {
-    color: var(--text-primary);
-    display: block;
-    margin-bottom: var(--spacing-sm);
-}
-
-/* Login Specific */
 .btn-back {
     display: inline-flex;
     align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 44px;
     background: none;
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.875rem;
-    padding: var(--spacing-sm);
-    margin-bottom: var(--spacing-lg);
-    transition: color var(--transition-fast);
+    font-size: 0.9375rem;
+    margin-bottom: var(--spacing-sm);
 }
 
 .btn-back:hover {
     color: var(--text-primary);
-}
-
-.btn-back svg {
-    width: 16px;
-    height: 16px;
-    margin-right: var(--spacing-sm);
 }
 
 .login-card {
@@ -242,88 +294,86 @@ svg {
 
 .login-header {
     text-align: center;
-    margin-bottom: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+}
+
+.login-header h1 {
+    font-size: 1.5rem;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field .form-input {
+    padding-right: 72px;
+}
+
+.password-field .link-button {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px 12px;
 }
 
 .demo-account {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px var(--spacing-md);
     margin-top: var(--spacing-lg);
     padding-top: var(--spacing-lg);
     border-top: 1px solid var(--border-color);
-    text-align: center;
     color: var(--text-secondary);
     font-size: 0.875rem;
 }
 
-.demo-account strong {
-    color: var(--text-primary);
+.demo-account p {
+    flex: 1 1 210px;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
-/* Toast Notifications */
+.demo-account .btn {
+    flex-shrink: 0;
+}
+
+/* ---------- Toast messages ---------- */
+
 .toast {
     position: fixed;
     bottom: var(--spacing-lg);
     right: var(--spacing-lg);
     background: var(--text-primary);
     color: white;
-    padding: var(--spacing-md) var(--spacing-lg);
+    padding: 14px 20px;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     opacity: 0;
-    transform: translateY(100px);
-    transition: all var(--transition-normal);
+    visibility: hidden;
+    transform: translateY(24px);
     z-index: 10000;
-    max-width: 400px;
+    max-width: min(420px, calc(100vw - 32px));
 }
 
 .toast.show {
     opacity: 1;
-    transform: translateY(0);
+    visibility: visible;
+    transform: none;
+    transition: opacity var(--transition-normal), transform var(--transition-normal);
 }
 
-.toast.success {
-    background: var(--success-color);
-}
+.toast.success { background: var(--success-dark); }
+.toast.error { background: var(--danger-dark); }
+.toast.warning { background: var(--warning-dark); }
 
-.toast.error {
-    background: var(--danger-color);
-}
-
-.toast.warning {
-    background: var(--warning-color);
-}
-
-/* Loading States */
-.loading {
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    border: 3px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top-color: white;
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
     }
-}
-
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--bg-light);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--border-color);
-    border-radius: var(--radius-sm);
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--text-muted);
 }

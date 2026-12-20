@@ -1,128 +1,136 @@
 // ==========================================
-// LOCALSTORAGE OPERATIONS
+// STORAGE
+// The only file that touches localStorage. Everything else goes
+// through loadMockData() and saveMockData().
 // ==========================================
 
-/**
- * Load mock data from localStorage or use default
- * @returns {Object} Mock data object
- */
-function loadMockData() {
-    const stored = localStorage.getItem('mockData');
-    if (stored) {
-        try {
-            return JSON.parse(stored);
-        } catch (e) {
-            console.error('Error parsing mock data:', e);
-        }
+const DATA_KEY = 'portalData';
+const DATA_VERSION = 2;
+const DATA_LISTS = ['users', 'courses', 'enrollments', 'assessments', 'results', 'attendance', 'activity'];
+const ACTIVITY_LIMIT = 100;
+
+// Used when the browser blocks localStorage (some private modes do).
+const memoryStore = {};
+
+function readStore(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch (e) {
+        return memoryStore[key] ?? null;
     }
-    
-    // Return default mock data if not in localStorage
-    return {
-        users: mockUsers || [],
-        teachers: mockTeachers || [],
-        students: mockStudents || [],
-        courses: mockCourses || [],
-        enrollments: mockEnrollments || [],
-        assessments: mockAssessments || [],
-        results: mockResults || [],
-        attendance: mockAttendance || [],
-        settings: mockSettings || {}
-    };
 }
 
-/**
- * Save mock data to localStorage
- * @param {Object} data - Data to save
- */
-function saveMockData(data) {
+function writeStore(key, value) {
     try {
-        localStorage.setItem('mockData', JSON.stringify(data));
+        localStorage.setItem(key, value);
+    } catch (e) {
+        if (e && e.name === 'QuotaExceededError') {
+            throw new Error('Your browser storage is full, so this could not be saved.');
+        }
+        memoryStore[key] = value;
+    }
+}
+
+function removeStore(key) {
+    delete memoryStore[key];
+    try { localStorage.removeItem(key); } catch (e) { /* nothing stored */ }
+}
+
+/** False when the browser will not keep anything between pages. */
+function canKeepData() {
+    try {
+        localStorage.setItem('portalTest', '1');
+        localStorage.removeItem('portalTest');
         return true;
     } catch (e) {
-        console.error('Error saving mock data:', e);
         return false;
     }
 }
 
-/**
- * Save attendance records
- * @param {Array} attendanceRecords - Array of attendance records
- */
-function saveAttendanceRecords(attendanceRecords) {
-    const data = loadMockData();
-    
-    // Remove existing records for the same course, students, and date
-    attendanceRecords.forEach(newRecord => {
-        data.attendance = data.attendance.filter(a => 
-            !(a.courseId === newRecord.courseId && 
-              a.studentId === newRecord.studentId && 
-              new Date(a.date).toDateString() === new Date(newRecord.date).toDateString())
-        );
-    });
-    
-    // Add new records
-    data.attendance = [...data.attendance, ...attendanceRecords];
-    saveMockData(data);
+/** A fresh copy of the sample data. */
+function getDefaultData() {
+    return JSON.parse(JSON.stringify({
+        version: DATA_VERSION,
+        users: mockUsers,
+        courses: mockCourses,
+        enrollments: mockEnrollments,
+        assessments: mockAssessments,
+        results: mockResults,
+        attendance: mockAttendance,
+        activity: [],
+        seen: {},
+        settings: mockSettings
+    }));
 }
 
 /**
- * Save results/marks
- * @param {Array} results - Array of result records
+ * Check that an object has the shape the portal expects.
+ * @returns {string} An error message, or '' when the data is usable
  */
-function saveResults(results) {
-    const data = loadMockData();
-    
-    // Remove existing results for the same assessment and students
-    results.forEach(newResult => {
-        data.results = data.results.filter(r => 
-            !(r.assessmentId === newResult.assessmentId && r.studentId === newResult.studentId)
-        );
-    });
-    
-    // Add new results
-    data.results = [...data.results, ...results];
-    saveMockData(data);
-}
-
-/**
- * Save assessment
- * @param {Object} assessment - Assessment object
- */
-function saveAssessment(assessment) {
-    const data = loadMockData();
-    
-    // Check if assessment exists
-    const index = data.assessments.findIndex(a => a.id === assessment.id);
-    if (index !== -1) {
-        data.assessments[index] = assessment;
-    } else {
-        data.assessments.push(assessment);
+function checkDataShape(data) {
+    if (!data || typeof data !== 'object') return 'This file does not contain portal data.';
+    if (data.version !== DATA_VERSION) return 'This file comes from a different version of the portal.';
+    const missing = DATA_LISTS.filter(name => !Array.isArray(data[name]));
+    if (missing.length) return `This file is missing: ${missing.join(', ')}.`;
+    if (!data.settings || typeof data.settings !== 'object') return 'This file is missing: settings.';
+    const isComplete = u => u && u.id && u.email && u.firstName && u.lastName && u.createdAt &&
+        u.passwordHash && u.passwordSalt && ['admin', 'teacher', 'student'].includes(u.role);
+    if (!data.users.every(isComplete)) return 'Some users in this file are incomplete.';
+    if (!data.users.some(u => u.role === 'admin' && u.active !== false)) {
+        return 'This file has no active administrator, so nobody could sign in to manage it.';
     }
-    
-    saveMockData(data);
+    return '';
 }
 
 /**
- * Initialize mock data on first load
+ * Load all portal data. Returns a new copy every time, so changes
+ * only count once they are passed to saveMockData().
+ * @returns {Object}
  */
-function initializeMockData() {
-    if (!localStorage.getItem('mockData')) {
-        const initialData = {
-            users: mockUsers || [],
-            teachers: mockTeachers || [],
-            students: mockStudents || [],
-            courses: mockCourses || [],
-            enrollments: mockEnrollments || [],
-            assessments: mockAssessments || [],
-            results: mockResults || [],
-            attendance: mockAttendance || [],
-            settings: mockSettings || {}
-        };
-        saveMockData(initialData);
+function loadMockData() {
+    const stored = readStore(DATA_KEY);
+    if (stored) {
+        try {
+            const data = JSON.parse(stored);
+            if (!checkDataShape(data)) {
+                data.seen = data.seen || {};
+                data.settings = { ...mockSettings, ...data.settings };
+                return data;
+            }
+        } catch (e) {
+            console.error('Saved data could not be read, using the sample data:', e);
+        }
     }
+    return getDefaultData();
 }
 
-// Initialize on load
-if (typeof window !== 'undefined') {
-    initializeMockData();
+/** Save all portal data. Throws an Error with a readable message if it fails. */
+function saveMockData(data) {
+    writeStore(DATA_KEY, JSON.stringify(data));
+}
+
+/** Put the sample data back. */
+function resetData() {
+    saveMockData(getDefaultData());
+}
+
+/** Remove every record except one administrator and the settings. */
+function clearRecords(keepUserId) {
+    const data = loadMockData();
+    data.users = data.users.filter(u => u.id === keepUserId);
+    ['courses', 'enrollments', 'assessments', 'results', 'attendance', 'activity'].forEach(name => { data[name] = []; });
+    data.seen = {};
+    saveMockData(data);
+}
+
+/** Add a line to the activity log. The caller still has to save the data. */
+function logActivity(data, text) {
+    const user = getCurrentUser(data);
+    data.activity.unshift({
+        id: generateId('log'),
+        at: new Date().toISOString(),
+        who: user ? fullName(user) : 'System',
+        text
+    });
+    data.activity.length = Math.min(data.activity.length, ACTIVITY_LIMIT);
 }
